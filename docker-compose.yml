@@ -1,0 +1,27 @@
+name: jusnity-server-managed-field-lab
+
+services:
+  api:
+    build: ./app
+    environment:
+      # すべて教材用の架空の値。検査では、起動した側の環境変数で別の値に差し替える。
+      MEMBER_A_TOKEN: ${LAB_MEMBER_A_TOKEN:-demo-member-a-token-0001}
+      MEMBER_B_TOKEN: ${LAB_MEMBER_B_TOKEN:-demo-member-b-token-0001}
+      MANAGER_TOKEN: ${LAB_MANAGER_TOKEN:-demo-manager-token-0001}
+      DATA_DIR: /app/data
+      FILES_DIR: /app/data/files
+      STATE_DIR: /app/data/state
+    volumes:
+      - lab_data:/app/data
+    ports:
+      - "127.0.0.1:${LAB_PORT:-50780}:8000"
+    init: true
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    pids_limit: 64
+
+volumes:
+  lab_data:
