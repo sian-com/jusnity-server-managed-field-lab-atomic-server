@@ -125,6 +125,8 @@ docker compose up -d --build
 | `PARTIALLY REPRODUCED` | 一部の経路だけがふさがった。**欠如は残っている** |
 | `NOT REPRODUCED (blocked)` | 試したどの経路でも、欠如が起きなかった |
 
+データベースの制約が不正な値の保存を拒否した経路は、`the value could not be stored` と表示し、ふさがった経路に数えます。
+
 | 終了コード | 意味 |
 |---|---|
 | 0 | 4つの観点が、すべての経路で再現した（修正前の状態） |

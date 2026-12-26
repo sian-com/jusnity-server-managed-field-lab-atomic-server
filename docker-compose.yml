@@ -1,4 +1,4 @@
-name: jusnity-server-managed-field-lab
+name: jusnity-server-managed-field-lab-main
 
 services:
   api:

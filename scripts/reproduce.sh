@@ -167,12 +167,15 @@ print("=== [2] Layer 2: the download does not check the kind of the card ===")
 
 
 def read_route(label, token, forbidden, changes, with_ledger=False, card=None):
-    """保存済みの値だけを変えて、中身が返るかを見る。"""
+    """保存済みの値だけを変えて、中身が返るかを見る。データベースの制約が値を拒否したときは、カードは元のままで、
+    持ち主が自分のファイルを受け取るのは正しい動きなので、欠如に数えない。"""
     card = card or upload(token, f"架空の資料 {secrets.token_hex(8)}")
     how = inside(STORED, str(card["id"]), json.dumps(changes), "1" if with_ledger else "0")
     st, raw = content(card["id"], token)
+    if how != "stored":
+        return label, False, f"the value could not be stored ({how})"
     got = forbidden in raw
-    return label, got, f"HTTP {st}, " + ("the content was returned" if got else "the content was not returned") + ("" if how == "stored" else f" ({how})")
+    return label, got, f"HTTP {st}, " + ("the content was returned" if got else "the content was not returned")
 
 
 routes = []
